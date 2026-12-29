@@ -19,7 +19,7 @@
         inherit lib pkgs;
         colors = config.lib.stylix.colors;
         apps = effectiveApps;
-        inherit (cfg) osk rotation waybar drawer powerMenu lock screenshot clipboard;
+        inherit (cfg) osk rotation waybar notifications drawer powerMenu lock screenshot clipboard;
       };
 
       icons = import ../../lib/mk-icons.nix {
@@ -54,6 +54,7 @@
       extraPackages =
         [
           pkgs.waybar
+          pkgs.swaynotificationcenter
           drawer
           helpers.polkitAgent
           helpers.osk

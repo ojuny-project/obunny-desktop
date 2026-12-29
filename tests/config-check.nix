@@ -16,6 +16,9 @@ let
     waybar = {
       enable = true;
     };
+    notifications = {
+      enable = true;
+    };
     drawer = {
       enable = true;
       columns = 6;
@@ -39,7 +42,13 @@ assert lib.hasInfix "[global]" mkc.mangoToml;
 assert lib.hasInfix "[[rule.tag_rule]]" mkc.mangoToml;
 assert lib.hasInfix "\"SUPER+Tab\" = \"toggleoverview\"" mkc.mangoToml;
 assert lib.hasInfix "custom/overview" mkc.waybarConfigJson;
+assert lib.hasInfix "\"clock\"" mkc.waybarConfigJson;
+assert lib.hasInfix "custom/notification" mkc.waybarConfigJson;
 assert lib.hasInfix "#custom-close" mkc.style.waybarCss;
+assert lib.hasInfix "#clock" mkc.style.waybarCss;
+assert lib.hasInfix ".control-center" mkc.style.swayncCss;
 assert lib.hasInfix "#shutdown" mkc.style.wlogoutCss;
 assert mkc.configLinks ? "mango/obunny.toml";
+assert mkc.configLinks ? "swaync/config.json";
+assert mkc.configLinks ? "swaync/style.css";
 pkgs.runCommand "check-obunny-config" { } "touch $out"

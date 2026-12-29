@@ -28,7 +28,10 @@ The flake exports:
   mixing.
 - `lib/apps.nix`: the basic GNOME application allowlist with categories.
 - `lib/defaults/mango.nix`: mangoWM defaults.
-- `lib/defaults/waybar.nix`: waybar bottom bar configuration.
+- `lib/defaults/waybar.nix`: waybar bottom bar configuration with the clock
+  and notification button.
+- `lib/defaults/swaync.nix`: SwayNotificationCenter notification center and
+  daemon configuration.
 - `lib/to-toml.nix`: TOML renderer for mango configuration.
 - `lib/mk-style.nix`: CSS generators for the bar, drawer, power menu, lock
   screen and clipboard picker.
@@ -59,9 +62,14 @@ and the option values:
   with waybar reserving the bar area. Minimal binds only: Super+Tab toggles
   overview, Super+Q closes the focused window, Super+Shift+Escape quits. No
   terminal bind.
-- Waybar: `waybar/config.jsonc` and `waybar/style.css`. Bottom bar with
-  `custom/overview`, `custom/drawer`, `custom/power`, `custom/screenshot` and
-  `custom/close`. The bar starts through mango `exec_once`.
+- Waybar: `waybar/config.jsonc` and `waybar/style.css`. Bottom bar with the
+  left `clock`, center `custom/overview`, `custom/drawer`, `custom/keyboard`,
+  `custom/power`, `custom/screenshot` and `custom/close`, and right
+  `custom/notification` button. The bar starts through mango `exec_once`.
+- Notifications: `swaync/config.json` and `swaync/style.css`. SwayNC runs as
+  the notification daemon and notification center, started through mango
+  `exec_once`; the bar button toggles the center and toggles do not disturb on
+  right click.
 - Drawer: `nwg-drawer/drawer.css` and an `obunny-drawer` wrapper. The wrapper
   points `XDG_DATA_DIRS` at a generated directory containing only the
   allowlisted desktop entries, the dux-icons theme, Adwaita and hicolor. File
@@ -125,7 +133,8 @@ not start GDM, per-user systemd services or portal daemons.
 
 `nix flake check` runs:
 - `theme`: role table, cupcake palette and color mixing.
-- `config`: mango TOML, waybar JSON, generated CSS and config link map.
+- `config`: mango TOML, waybar JSON with clock and notification button,
+  SwayNC config, generated CSS and config link map.
 - `apps`: GNOME allowlist categories and no terminal entries.
 - `icons`: dux-icons tile JSON and palette values.
 

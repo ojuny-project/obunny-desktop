@@ -16,7 +16,11 @@ All options live under `desktop.obunny.*`.
 
 ## Waybar
 
-- `desktop.obunny.waybar.enable` (bool, default: true): start the bottom waybar. It carries the overview, app drawer, power menu, screenshot and close application buttons.
+- `desktop.obunny.waybar.enable` (bool, default: true): start the bottom waybar. It carries the clock on the left, the overview, app drawer, power menu, screenshot and close application buttons in the center, and the notification button on the right.
+
+## Notifications
+
+- `desktop.obunny.notifications.enable` (bool, default: true): start SwayNotificationCenter as the notification daemon and notification center with the generated palette style, and show the notification button on the right side of the bar.
 
 ## Drawer
 

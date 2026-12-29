@@ -5,7 +5,7 @@
     position = "bottom";
     height = 56;
     spacing = 8;
-    "modules-left" = [ ];
+    "modules-left" = [ "clock" ];
     "modules-center" = [
       "custom/overview"
       "custom/drawer"
@@ -14,7 +14,27 @@
       "custom/screenshot"
       "custom/close"
     ];
-    "modules-right" = [ ];
+    "modules-right" = [ "custom/notification" ];
+    clock = {
+      format = "{:%H:%M  %a %d %b}";
+      tooltip-format = "{:%A %d %B %Y}";
+      interval = 1;
+    };
+    "custom/notification" = {
+      tooltip = false;
+      format = "{icon}";
+      "format-icons" = {
+        notification = "󰂚";
+        none = "󰂜";
+        "dnd-notification" = "󰂛";
+        "dnd-none" = "󰂛";
+      };
+      "return-type" = "json";
+      exec = "swaync-client -swb";
+      "on-click" = "swaync-client -t -sw";
+      "on-click-right" = "swaync-client -d -sw";
+      escape = true;
+    };
     "custom/overview" = {
       format = "󰕰";
       tooltip = false;

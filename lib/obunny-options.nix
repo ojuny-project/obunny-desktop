@@ -67,6 +67,12 @@ in
       default = true;
     };
 
+    notifications.enable =
+      mkEnableOption "the Obunny notification center and notification daemon"
+      // {
+        default = true;
+      };
+
     drawer = {
       enable = mkEnableOption "the Obunny app drawer" // {
         default = true;

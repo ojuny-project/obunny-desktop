@@ -87,10 +87,12 @@ Waybar is the bottom bar and uses the same role table for its buttons:
 
 | control | role |
 |---|---|
+| clock | learn (base0A) |
 | overview | view (base0B) |
 | app drawer | edit (base0D) |
 | power menu | session (base09) |
 | screenshots | tools (base0C) |
+| notification center | other (base0F) |
 | close application | stop (base08) |
 
 Buttons are rounded chips on a base00 or base01 bar, with ink outlines and
@@ -132,7 +134,10 @@ on paper or raised surfaces with ink outlines.
 - Warnings use learn (base0A).
 - Primary actions and selection use edit (base0D).
 - Notification surfaces use base01 with ink text; critical notifications use
-  stop (base08) for their border and accent.
+  stop (base08) for their border and accent, and low notifications use learn
+  (base0A).
+- The notification center panel uses paper (base00) with ink outlines, hard
+  offset shadows and edit (base0D) primary controls.
 
 ### GTK and system surfaces
 

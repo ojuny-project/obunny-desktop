@@ -1,10 +1,10 @@
 # obunny-desktop
 
 Obunny Desktop is the desktop session layer for Obunny. It packages a simple
-mangoWM session with a waybar bottom bar, an allowlisted app drawer, a power
-menu, a lock screen, screenshots, clipboard history, on-screen keyboard and
-rotation. It exports a NixOS module for use by `obunny-template` and a default
-package runnable with `nix run`.
+mangoWM session with a waybar bottom bar, an allowlisted app drawer, a
+notification center, a power menu, a lock screen, screenshots, clipboard
+history, on-screen keyboard and rotation. It exports a NixOS module for use by
+`obunny-template` and a default package runnable with `nix run`.
 
 Status: untested. The flake, module, runner, theme and generated configuration
 exist, but no end-to-end install is recorded.
@@ -13,9 +13,9 @@ exist, but no end-to-end install is recorded.
 
 - Nix with flakes enabled.
 - NixOS for the module, or a Wayland session for `nix run`.
-- MangoWM, waybar, nwg-drawer, dux-icons, stylix, wvkbd, iio-sensor-proxy,
-  gtklock, wlogout, wofi, cliphist, wl-clipboard, wl-clip-persist, grim, slurp,
-  satty and polkit-gnome from nixpkgs.
+- MangoWM, waybar, swaynotificationcenter, nwg-drawer, dux-icons, stylix,
+  wvkbd, iio-sensor-proxy, gtklock, wlogout, wofi, cliphist, wl-clipboard,
+  wl-clip-persist, grim, slurp, satty and polkit-gnome from nixpkgs.
 - No terminal is installed or bound in the session.
 
 ## Run without installing
@@ -63,8 +63,8 @@ Options live under `desktop.obunny.*`. The module defaults:
 - Stylix enabled with the `cupcake` base16 scheme, Nunito fonts and the
   `dux-icons` icon theme.
 - The basic GNOME application set on the allowlist.
-- The waybar, app drawer, power menu, lock screen, screenshot, clipboard,
-  on-screen keyboard and rotation enabled.
+- The waybar with clock, app drawer, notification center, power menu, lock
+  screen, screenshot, clipboard, on-screen keyboard and rotation enabled.
 - GDM and its themed login screen enabled; disable with
   `desktop.obunny.greeter.enable = false`.
 - The `obunny` session as the default session.

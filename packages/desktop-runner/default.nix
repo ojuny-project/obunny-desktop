@@ -18,6 +18,9 @@ let
     waybar = {
       enable = true;
     };
+    notifications = {
+      enable = true;
+    };
     drawer = {
       enable = true;
       columns = 6;
@@ -66,6 +69,7 @@ let
   extraPackages =
     [
       pkgs.waybar
+      pkgs.swaynotificationcenter
       drawer
       helpers.polkitAgent
       helpers.osk
