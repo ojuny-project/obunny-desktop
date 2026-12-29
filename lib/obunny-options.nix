@@ -45,6 +45,12 @@ in
       description = "Allowlisted applications shown in the session; each carries its desktop entry, icon name and semantic category.";
     };
 
+    greeter.enable =
+      mkEnableOption "the GDM greeter and display manager for the Obunny session"
+      // {
+        default = true;
+      };
+
     gnomeApps.enable =
       mkEnableOption "the basic GNOME application set (Nautilus, GNOME Text Editor, GNOME Calculator, Evince, Eye of GNOME, Totem, GNOME Music) on the allowlist"
       // {

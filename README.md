@@ -53,8 +53,9 @@ Add the flake input and the NixOS module:
 ```
 
 Rebuild the host. The module registers the `obunny` Wayland session, enables
-GDM with the themed login screen, wires portals and polkit, and installs the
-session packages.
+GDM with the themed login screen by default (set
+`desktop.obunny.greeter.enable = false` to use another display manager), wires
+portals and polkit, and installs the session packages.
 
 ## Configure
 
@@ -64,7 +65,9 @@ Options live under `desktop.obunny.*`. The module defaults:
 - The basic GNOME application set on the allowlist.
 - The waybar, app drawer, power menu, lock screen, screenshot, clipboard,
   on-screen keyboard and rotation enabled.
-- The `obunny` session as the default GDM session.
+- GDM and its themed login screen enabled; disable with
+  `desktop.obunny.greeter.enable = false`.
+- The `obunny` session as the default session.
 
 Example with extra allowlisted applications:
 

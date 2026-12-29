@@ -98,8 +98,9 @@ radii, accent-to-paper mixes and rounded bold type. See `THEME.md`.
 - Stylix defaults and the generated icon theme.
 - The `obunny` session entry through `services.displayManager.sessionPackages`
   and default session `obunny`.
-- GDM enabled by default and themed through the GDM dconf profile with the
-  generated palette, fonts, icon theme and wallpaper.
+- GDM enabled by default when `desktop.obunny.greeter.enable` is true and
+  themed through the GDM dconf profile with the generated palette, fonts, icon
+  theme and wallpaper.
 - xdg-desktop-portal with wlr and gtk, wlr screencast chooser and portal
   defaults.
 - Polkit enabled; the polkit agent is started by mango `exec_once`.

@@ -132,30 +132,28 @@
 
         services.displayManager.sessionPackages = [ session.sessionPackage ];
         services.displayManager.defaultSession = lib.mkDefault "obunny";
-        services.displayManager.gdm.enable = lib.mkDefault true;
+        services.displayManager.gdm.enable = lib.mkDefault cfg.greeter.enable;
 
         programs.dconf.enable = lib.mkDefault true;
-        programs.dconf.profiles.gdm.databases = [
-          {
-            settings = {
-              "org/gnome/desktop/interface" = {
-                gtk-theme = "adw-gtk3";
-                color-scheme = "prefer-light";
-                font-name = "${theme.font} 11";
-                document-font-name = "${theme.font} 11";
-                icon-theme = "dux-icons";
-              };
-              "org/gnome/desktop/background" = {
-                picture-uri = "file://${configLib.wallpaperFile}";
-                picture-uri-dark = "file://${configLib.wallpaperFile}";
-                picture-options = "zoom";
-              };
-              "org/gnome/login-screen" = {
-                disable-user-list = false;
-              };
+        programs.dconf.profiles.gdm.databases = lib.optional cfg.greeter.enable {
+          settings = {
+            "org/gnome/desktop/interface" = {
+              gtk-theme = "adw-gtk3";
+              color-scheme = "prefer-light";
+              font-name = "${theme.font} 11";
+              document-font-name = "${theme.font} 11";
+              icon-theme = "dux-icons";
             };
-          }
-        ];
+            "org/gnome/desktop/background" = {
+              picture-uri = "file://${configLib.wallpaperFile}";
+              picture-uri-dark = "file://${configLib.wallpaperFile}";
+              picture-options = "zoom";
+            };
+            "org/gnome/login-screen" = {
+              disable-user-list = false;
+            };
+          };
+        };
 
         xdg.portal = {
           enable = lib.mkDefault true;
