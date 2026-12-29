@@ -1,0 +1,39 @@
+# obunny-desktop options
+
+All options live under `desktop.obunny.*`.
+
+## Top level
+
+- `desktop.obunny.enable` (bool, default: false): enable the Obunny desktop session module.
+- `desktop.obunny.apps` (list of app entries, default: `[]`): allowlisted applications. Each entry has:
+  - `package` (package): application package providing the desktop entry.
+  - `desktop` (string): desktop entry file name under `share/applications`.
+  - `icon` (string): icon name used by the icon theme generator.
+  - `category` (one of `stop`, `session`, `learn`, `view`, `tools`, `edit`, `play`, `other`, default: `other`): semantic category color role.
+- `desktop.obunny.gnomeApps.enable` (bool, default: true): add the basic GNOME application set to the allowlist: Nautilus, GNOME Text Editor, GNOME Calculator, Evince, Eye of GNOME, Totem and GNOME Music, and install MIME defaults for directories and plain text.
+
+## Waybar
+
+- `desktop.obunny.waybar.enable` (bool, default: true): start the bottom waybar. It carries the overview, app drawer, power menu, screenshot and close application buttons.
+
+## Drawer
+
+- `desktop.obunny.drawer.enable` (bool, default: true): enable the app drawer helper.
+- `desktop.obunny.drawer.columns` (positive int, default: 6): icon columns in nwg-drawer.
+- `desktop.obunny.drawer.iconSize` (positive int, default: 64): icon size in pixels in nwg-drawer.
+
+## Session helpers
+
+- `desktop.obunny.powerMenu.enable` (bool, default: true): enable the power menu button and wlogout configuration.
+- `desktop.obunny.lock.enable` (bool, default: true): enable the lock screen configuration and `obunny-lock`.
+- `desktop.obunny.screenshot.enable` (bool, default: true): enable `obunny-screenshot` and the satty configuration.
+- `desktop.obunny.clipboard.enable` (bool, default: true): enable cliphist watchers, `obunny-clipboard` and the wofi picker style.
+- `desktop.obunny.osk.enable` (bool, default: true): start `obunny-osk` with wvkbd and palette colors.
+- `desktop.obunny.rotation.enable` (bool, default: true): start `obunny-rotation` and enable `hardware.sensor.iio`.
+- `desktop.obunny.rotation.outputs` (list of string, default: `[]`): output names passed to `obunny-rotation`. Empty detects outputs from `wlr-randr`.
+
+## Non-options set by the module
+
+- Stylix is enabled with the `cupcake` base16 scheme, light polarity and Nunito fonts by default; override `stylix.*` to change the theme.
+- The GDM session entry is `obunny` and GDM is enabled by default.
+- Portals use wlr and gtk, and polkit is enabled by default.
