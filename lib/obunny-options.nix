@@ -51,6 +51,12 @@ in
         default = true;
       };
 
+    stylix.enable =
+      mkEnableOption "the Obunny Stylix defaults for palette, wallpaper, fonts and icons with override priority"
+      // {
+        default = true;
+      };
+
     gnomeApps.enable =
       mkEnableOption "the basic GNOME application set (Nautilus, GNOME Text Editor, GNOME Calculator, Evince, Eye of GNOME, Totem, GNOME Music) on the allowlist"
       // {

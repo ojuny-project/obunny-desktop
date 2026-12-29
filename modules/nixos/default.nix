@@ -1,6 +1,13 @@
 { self, inputs, ... }:
 {
-  flake.modules.nixos.obunny-desktop =
+  flake.modules.nixos.obunny-desktop = {
+    imports = [
+      self.modules.nixos.obunny-desktop-base
+      inputs.stylix.nixosModules.stylix
+    ];
+  };
+
+  flake.modules.nixos.obunny-desktop-base =
     { config, lib, pkgs, ... }:
     let
       cfg = config.desktop.obunny;
@@ -86,24 +93,25 @@
     {
       imports = [
         self.modules.nixos.obunny-desktop-options
-        inputs.stylix.nixosModules.stylix
       ];
 
       config = lib.mkIf cfg.enable {
-        stylix.enable = lib.mkDefault true;
-        stylix.base16Scheme = lib.mkDefault theme.cupcake;
-        stylix.image = lib.mkDefault configLib.wallpaperFile;
-        stylix.polarity = lib.mkDefault "light";
+        stylix = lib.mkIf cfg.stylix.enable {
+          enable = lib.mkForce true;
+          base16Scheme = lib.mkForce theme.cupcake;
+          image = lib.mkForce configLib.wallpaperFile;
+          polarity = lib.mkForce "light";
 
-        stylix.fonts.sansSerif.name = lib.mkDefault theme.font;
-        stylix.fonts.sansSerif.package = lib.mkDefault pkgs.nunito;
-        stylix.fonts.serif.name = lib.mkDefault theme.font;
-        stylix.fonts.serif.package = lib.mkDefault pkgs.nunito;
+          fonts.sansSerif.name = lib.mkForce theme.font;
+          fonts.sansSerif.package = lib.mkForce pkgs.nunito;
+          fonts.serif.name = lib.mkForce theme.font;
+          fonts.serif.package = lib.mkForce pkgs.nunito;
 
-        stylix.icons.enable = lib.mkDefault true;
-        stylix.icons.package = lib.mkDefault icons.theme;
-        stylix.icons.dark = lib.mkDefault "dux-icons";
-        stylix.icons.light = lib.mkDefault "dux-icons";
+          icons.enable = lib.mkForce true;
+          icons.package = lib.mkForce icons.theme;
+          icons.dark = lib.mkForce "dux-icons";
+          icons.light = lib.mkForce "dux-icons";
+        };
 
         fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
 

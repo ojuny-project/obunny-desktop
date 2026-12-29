@@ -58,6 +58,7 @@
       flake = {
         nixosModules.default = self.modules.nixos.obunny-desktop;
         nixosModules.obunny-desktop = self.modules.nixos.obunny-desktop;
+        nixosModules.obunny-desktop-base = self.modules.nixos.obunny-desktop-base;
         nixosModules.obunny-desktop-options = self.modules.nixos.obunny-desktop-options;
       };
     };

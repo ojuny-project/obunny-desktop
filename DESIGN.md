@@ -21,6 +21,8 @@ The flake exports:
 - `modules/nixos/options.nix`: NixOS import of the shared options.
 - `modules/nixos/default.nix`: NixOS entrypoint; wires stylix, packages,
   session entry, GDM, portals, polkit, MIME defaults and services.
+  `obunny-desktop-base` is the same module without importing Stylix for hosts
+  that already import Stylix, such as the Ojuny patch.
 - `lib/obunny-options.nix`: the `desktop.obunny.*` option definitions.
 - `lib/theme.nix`: semantic role table, cupcake default scheme and color
   mixing.

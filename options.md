@@ -11,6 +11,7 @@ All options live under `desktop.obunny.*`.
   - `icon` (string): icon name used by the icon theme generator.
   - `category` (one of `stop`, `session`, `learn`, `view`, `tools`, `edit`, `play`, `other`, default: `other`): semantic category color role.
 - `desktop.obunny.greeter.enable` (bool, default: true): enable GDM and its themed login screen for the Obunny session. Set to `false` when another display manager or greeter is used.
+- `desktop.obunny.stylix.enable` (bool, default: true): apply the Obunny Stylix defaults for palette, wallpaper, fonts and icons with override priority, so the Obunny theme wins over host Stylix values while enabled. Set to `false` when the host or an extra-session patch owns the Stylix theme.
 - `desktop.obunny.gnomeApps.enable` (bool, default: true): add the basic GNOME application set to the allowlist: Nautilus, GNOME Text Editor, GNOME Calculator, Evince, Eye of GNOME, Totem and GNOME Music, and install MIME defaults for directories and plain text.
 
 ## Waybar
@@ -35,6 +36,6 @@ All options live under `desktop.obunny.*`.
 
 ## Non-options set by the module
 
-- Stylix is enabled with the `cupcake` base16 scheme, light polarity and Nunito fonts by default; override `stylix.*` to change the theme.
+- Stylix is enabled with the `cupcake` base16 scheme, light polarity and Nunito fonts by default when `desktop.obunny.stylix.enable` is true; enabling it overrides host Stylix values, and disabling it leaves the host theme in control.
 - The GDM session entry is `obunny`; GDM is enabled by default and controlled by `desktop.obunny.greeter.enable`.
 - Portals use wlr and gtk, and polkit is enabled by default.
