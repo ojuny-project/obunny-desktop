@@ -83,7 +83,7 @@
           pkgs.polkit_gnome
           icons.theme
         ]
-        ++ lib.optional cfg.idleLock.enable pkgs.swayidle
+        ++ lib.optional (cfg.idleLock.enable || cfg.lock.enable) pkgs.swayidle
         ++ map (app: app.package) effectiveApps;
 
       session = import ../../lib/mk-session.nix {

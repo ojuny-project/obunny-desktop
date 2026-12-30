@@ -39,8 +39,11 @@ let
       "wl-paste --type image --watch cliphist store"
     ]
     ++ lib.optional rotation.enable "obunny-rotation"
-    ++ lib.optional (idleLock.enable && lock.enable)
-      "swayidle -w timeout ${toString (idleLock.timeoutMinutes * 60)} 'obunny-lock'";
+    ++ lib.optional lock.enable (
+      "swayidle -w "
+      + lib.optionalString idleLock.enable "timeout ${toString (idleLock.timeoutMinutes * 60)} '${pkgs.systemd}/bin/loginctl lock-session' "
+      + "lock 'obunny-lock'"
+    );
 
   rules = lib.filterAttrs (_: value: value != [ ]) mangoDefaults.rules;
 
