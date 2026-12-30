@@ -97,6 +97,17 @@ in
       default = true;
     };
 
+    idleLock = {
+      enable = mkEnableOption "the Obunny idle lock" // {
+        default = false;
+      };
+      timeoutMinutes = mkOption {
+        type = types.ints.positive;
+        default = 10;
+        description = "Idle timeout before the lock screen starts.";
+      };
+    };
+
     screenshot.enable = mkEnableOption "the Obunny screenshot helper" // {
       default = true;
     };

@@ -98,8 +98,19 @@ in
 
   lock = pkgs.writeShellApplication {
     name = "obunny-lock";
-    runtimeInputs = [ pkgs.gtklock ];
+    runtimeInputs = [
+      pkgs.gtklock
+      pkgs.dbus
+      pkgs.systemd
+    ];
     text = ''
+      session_id="''${XDG_SESSION_ID:-}"
+      if [ -n "$session_id" ]; then
+        dbus-send --system --dest=org.freedesktop.login1 \
+          "/org/freedesktop/login1/session/$session_id" \
+          org.freedesktop.login1.Session.SetLockedHint boolean:true >/dev/null 2>&1 || true
+        trap 'dbus-send --system --dest=org.freedesktop.login1 "/org/freedesktop/login1/session/$session_id" org.freedesktop.login1.Session.SetLockedHint boolean:false >/dev/null 2>&1 || true' EXIT
+      fi
       exec gtklock
     '';
   };

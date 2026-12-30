@@ -19,7 +19,7 @@
         inherit lib pkgs;
         colors = config.lib.stylix.colors;
         apps = effectiveApps;
-        inherit (cfg) osk rotation waybar notifications drawer powerMenu lock screenshot clipboard;
+        inherit (cfg) osk rotation waybar notifications drawer powerMenu lock screenshot clipboard idleLock;
       };
 
       icons = import ../../lib/mk-icons.nix {
@@ -83,6 +83,7 @@
           pkgs.polkit_gnome
           icons.theme
         ]
+        ++ lib.optional cfg.idleLock.enable pkgs.swayidle
         ++ map (app: app.package) effectiveApps;
 
       session = import ../../lib/mk-session.nix {
@@ -98,20 +99,20 @@
 
       config = lib.mkIf cfg.enable {
         stylix = lib.mkIf cfg.stylix.enable {
-          enable = lib.mkForce true;
-          base16Scheme = lib.mkForce theme.cupcake;
-          image = lib.mkForce configLib.wallpaperFile;
-          polarity = lib.mkForce "light";
+          enable = lib.mkDefault true;
+          base16Scheme = lib.mkDefault theme.cupcake;
+          image = lib.mkDefault configLib.wallpaperFile;
+          polarity = lib.mkDefault "light";
 
-          fonts.sansSerif.name = lib.mkForce theme.font;
-          fonts.sansSerif.package = lib.mkForce pkgs.nunito;
-          fonts.serif.name = lib.mkForce theme.font;
-          fonts.serif.package = lib.mkForce pkgs.nunito;
+          fonts.sansSerif.name = lib.mkDefault theme.font;
+          fonts.sansSerif.package = lib.mkDefault pkgs.nunito;
+          fonts.serif.name = lib.mkDefault theme.font;
+          fonts.serif.package = lib.mkDefault pkgs.nunito;
 
-          icons.enable = lib.mkForce true;
-          icons.package = lib.mkForce icons.theme;
-          icons.dark = lib.mkForce "dux-icons";
-          icons.light = lib.mkForce "dux-icons";
+          icons.enable = lib.mkDefault true;
+          icons.package = lib.mkDefault icons.theme;
+          icons.dark = lib.mkDefault "dux-icons";
+          icons.light = lib.mkDefault "dux-icons";
         };
 
         fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
@@ -179,6 +180,7 @@
         };
 
         security.polkit.enable = lib.mkDefault true;
+        security.pam.services.gtklock = lib.mkIf cfg.lock.enable { };
         programs.xwayland.enable = lib.mkDefault true;
         services.graphical-desktop.enable = lib.mkDefault true;
         hardware.sensor.iio.enable = lib.mkIf cfg.rotation.enable (lib.mkDefault true);

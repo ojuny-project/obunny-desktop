@@ -1,4 +1,4 @@
-{ lib, pkgs, colors, apps, osk, rotation, waybar, drawer, powerMenu, lock, screenshot, clipboard, notifications }:
+{ lib, pkgs, colors, apps, osk, rotation, waybar, drawer, powerMenu, lock, screenshot, clipboard, notifications, idleLock ? { enable = false; timeoutMinutes = 10; } }:
 let
   theme = import ./theme.nix { inherit lib; };
   palette = theme.mkPalette colors;
@@ -38,7 +38,9 @@ let
       "wl-paste --type text --watch cliphist store"
       "wl-paste --type image --watch cliphist store"
     ]
-    ++ lib.optional rotation.enable "obunny-rotation";
+    ++ lib.optional rotation.enable "obunny-rotation"
+    ++ lib.optional (idleLock.enable && lock.enable)
+      "swayidle -w timeout ${toString (idleLock.timeoutMinutes * 60)} 'obunny-lock'";
 
   rules = lib.filterAttrs (_: value: value != [ ]) mangoDefaults.rules;
 
@@ -67,14 +69,24 @@ let
 
   mangoToml = toTOML sections;
 
-  waybarConfigObj =
-    waybarDefaults.config
-    // lib.optionalAttrs (!osk.enable) {
-      "modules-center" = lib.filter (module: module != "custom/keyboard") waybarDefaults.config."modules-center";
-    }
-    // lib.optionalAttrs (!notifications.enable) {
-      "modules-right" = lib.filter (module: module != "custom/notification") waybarDefaults.config."modules-right";
-    };
+  centerModules = lib.filter (
+    module:
+    !(
+      (!osk.enable && module == "custom/keyboard")
+      || (!drawer.enable && module == "custom/drawer")
+      || (!powerMenu.enable && module == "custom/power")
+      || (!screenshot.enable && module == "custom/screenshot")
+    )
+  ) waybarDefaults.config."modules-center";
+
+  rightModules = lib.filter (
+    module: !(!notifications.enable && module == "custom/notification")
+  ) waybarDefaults.config."modules-right";
+
+  waybarConfigObj = waybarDefaults.config // {
+    "modules-center" = centerModules;
+    "modules-right" = rightModules;
+  };
 
   waybarConfigJson = builtins.toJSON waybarConfigObj;
 
