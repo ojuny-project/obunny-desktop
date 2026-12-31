@@ -313,11 +313,40 @@ in
   lockCss = ''
     window {
       background-color: ${paper};
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       color: ${ink};
       font-family: "${font}", sans-serif;
     }
 
-    entry {
+    #window-box {
+      background-color: ${raised};
+      border: 3px solid ${ink};
+      border-radius: 1.6rem;
+      padding: 28px 32px;
+      box-shadow: ${hardShadow 8};
+    }
+
+    #clock-label {
+      color: ${ink};
+      font-size: 64px;
+      font-weight: 900;
+    }
+
+    #date-label {
+      color: ${strong};
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    #input-label {
+      color: ${ink};
+      font-weight: 800;
+    }
+
+    entry,
+    #input-field {
       background-color: ${ink};
       background-image: linear-gradient(${raised}, ${raised}), none;
       background-clip: padding-box, border-box;
@@ -328,12 +357,14 @@ in
       box-shadow: ${hardShadow 4};
     }
 
-    entry:focus {
+    entry:focus,
+    #input-field:focus {
       background-color: ${a "edit"};
       background-image: linear-gradient(${f "edit" 20}, ${f "edit" 20}), none;
     }
 
-    button {
+    button,
+    #unlock-button {
       background-color: ${ink};
       background-image: linear-gradient(${f "edit" 74}, ${f "edit" 74}), none;
       background-clip: padding-box, border-box;
@@ -341,19 +372,28 @@ in
       border: 3px solid transparent;
       border-radius: 1rem;
       padding: 10px 18px;
+      margin-bottom: 8px;
       box-shadow: ${hardShadow 4};
       font-weight: 900;
     }
 
     button:hover,
-    button:focus {
+    button:focus,
+    #unlock-button:hover,
+    #unlock-button:focus {
       background-image: linear-gradient(${f "edit" 86}, ${f "edit" 86}), none;
       box-shadow: ${hardShadow 6};
+    }
+
+    #warning-label {
+      color: ${a "learn"};
+      font-weight: 800;
     }
 
     #error-label,
     .error {
       color: ${a "stop"};
+      font-weight: 800;
     }
   '';
 

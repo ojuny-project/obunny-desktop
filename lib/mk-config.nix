@@ -171,6 +171,7 @@ let
   lockConfigFile = pkgs.writeText "obunny-gtklock.ini" ''
     [main]
     style=${lockStyleFile}
+    background=${wallpaperFile}
   '';
   wofiStyleFile = pkgs.writeText "obunny-wofi.css" style.wofiCss;
   sattyConfigFile = pkgs.writeText "obunny-satty.toml" sattyConfig;

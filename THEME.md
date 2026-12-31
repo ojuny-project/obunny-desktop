@@ -115,8 +115,10 @@ Shutdown uses stop (base08).
 ### Lock screen
 
 The unlock card uses edit (base0D) for the primary action, stop (base08) for a
-failed attempt, and the same ink outline and hard shadow language. The
-background uses the session wallpaper or paper (base00).
+failed attempt, and the same ink outline, rounded card and hard shadow language.
+The background uses the generated session wallpaper over paper (base00), and
+the card, labels, entry and unlock button follow the active Stylix palette and
+sans-serif font.
 
 ### Screenshots
 
