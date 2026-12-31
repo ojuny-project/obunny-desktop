@@ -60,7 +60,9 @@
         configLinks = configLib.configLinks;
       };
 
-      mango = inputs.mangowm.packages.${pkgs.stdenv.hostPlatform.system}.mango;
+      mango = inputs.mangowm.packages.${pkgs.stdenv.hostPlatform.system}.mango.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ../../patches/mango-touch-overview.patch ];
+      });
       wvkbd = inputs.wvkbd.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       helpers = import ../../lib/mk-packages.nix {

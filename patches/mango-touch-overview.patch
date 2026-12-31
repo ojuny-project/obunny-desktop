@@ -1,0 +1,24 @@
+diff --git a/src/input/touch.c b/src/input/touch.c
+--- a/src/input/touch.c
++++ b/src/input/touch.c
+@@ -171,9 +171,15 @@ void handle_cursor_touch_down(struct wl_listener *listener, void *data) {
+ 	point->touch_id = event->touch_id;
+ 	point->x_offset = x_offset;
+ 	point->y_offset = y_offset;
+-	// Touch points over surfaces that accept touch use the touch protocol;
+-	// otherwise fall back to mouse emulation.
+-	point->touch_protocol = point->surface && wlr_surface_accepts_touch(
+-												  point->surface, server.seat);
++	// In overview a touch must go through pointer emulation so the overview
++	// click handling can jump to the touched card instead of sending a touch
++	// event to the window behind it.
++	double lx, ly;
++	wlr_cursor_absolute_to_layout_coords(server.cursor, &event->touch->base,
++										 event->x, event->y, &lx, &ly);
++	Monitor *touch_mon = monitor_at_point(lx, ly);
++	bool in_overview = touch_mon && touch_mon->isoverview;
++	point->touch_protocol = !in_overview && point->surface &&
++							wlr_surface_accepts_touch(point->surface, server.seat);
+ 
+ 	wl_list_insert(&server.touch_points, &point->link);
+ 	int touch_point_count = wl_list_length(&server.touch_points);
