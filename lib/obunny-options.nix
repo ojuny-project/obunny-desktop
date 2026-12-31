@@ -32,6 +32,16 @@ let
         default = "other";
         description = "Semantic category color role.";
       };
+      users = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        description = "Usernames allowed to see this application. Empty means unrestricted unless groups is set.";
+      };
+      groups = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        description = "Unix groups allowed to see this application. Empty means unrestricted unless users is set.";
+      };
     };
   };
 in

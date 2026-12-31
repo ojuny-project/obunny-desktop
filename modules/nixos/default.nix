@@ -12,11 +12,27 @@
     let
       cfg = config.desktop.obunny;
       theme = import ../../lib/theme.nix { inherit lib; };
+      font = config.stylix.fonts.sansSerif.name;
       appsLib = import ../../lib/apps.nix { inherit lib pkgs; };
       effectiveApps = cfg.apps ++ lib.optionals cfg.gnomeApps.enable appsLib.gnome;
 
+      allowedFor = name: groups: lib.filter (
+        app:
+        ((app.users or [ ]) == [ ] && (app.groups or [ ]) == [ ])
+        || builtins.elem name (app.users or [ ])
+        || lib.any (group: builtins.elem group (app.groups or [ ])) groups
+      ) effectiveApps;
+
+      baseApps = lib.filter (app: (app.users or [ ]) == [ ] && (app.groups or [ ]) == [ ]) effectiveApps;
+
+      userApps = lib.listToAttrs (
+        map (
+          name: lib.nameValuePair name (allowedFor name (config.users.users.${name}.extraGroups or [ ]))
+        ) (lib.filter (name: config.users.users.${name}.isNormalUser or false) (builtins.attrNames config.users.users))
+      );
+
       configLib = import ../../lib/mk-config.nix {
-        inherit lib pkgs;
+        inherit lib pkgs font;
         colors = config.lib.stylix.colors;
         apps = effectiveApps;
         inherit (cfg) osk rotation waybar notifications drawer powerMenu lock screenshot clipboard idleLock;
@@ -31,7 +47,8 @@
 
       drawer = import ../../lib/mk-drawer.nix {
         inherit lib pkgs;
-        apps = effectiveApps;
+        apps = baseApps;
+        inherit userApps;
         duxIconsTheme = icons.theme;
         drawerCssFile = configLib.files.drawerCssFile;
         inherit (cfg.drawer) columns iconSize;
@@ -84,7 +101,7 @@
           icons.theme
         ]
         ++ lib.optional (cfg.idleLock.enable || cfg.lock.enable) pkgs.swayidle
-        ++ map (app: app.package) effectiveApps;
+        ++ map (app: app.package) baseApps;
 
       session = import ../../lib/mk-session.nix {
         inherit lib pkgs mango;
@@ -150,8 +167,8 @@
             "org/gnome/desktop/interface" = {
               gtk-theme = "adw-gtk3";
               color-scheme = "prefer-light";
-              font-name = "${theme.font} 11";
-              document-font-name = "${theme.font} 11";
+              font-name = "${font} 11";
+              document-font-name = "${font} 11";
               icon-theme = "dux-icons";
             };
             "org/gnome/desktop/background" = {

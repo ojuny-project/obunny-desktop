@@ -1,7 +1,7 @@
-{ lib, pkgs, colors, apps, osk, rotation, waybar, drawer, powerMenu, lock, screenshot, clipboard, notifications, idleLock ? { enable = false; timeoutMinutes = 10; } }:
+{ lib, pkgs, colors, apps, osk, rotation, waybar, drawer, powerMenu, lock, screenshot, clipboard, notifications, idleLock ? { enable = false; timeoutMinutes = 10; }, font ? null }:
 let
   theme = import ./theme.nix { inherit lib; };
-  palette = theme.mkPalette colors;
+  palette = (theme.mkPalette colors) // (if font == null then { } else { inherit font; });
   style = import ./mk-style.nix { inherit lib palette; };
   toTOML = (import ./to-toml.nix { inherit lib; }).toTOML;
   mangoDefaults = import ./defaults/mango.nix { inherit lib; };

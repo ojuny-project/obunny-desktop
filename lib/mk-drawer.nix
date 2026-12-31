@@ -1,4 +1,4 @@
-{ lib, pkgs, apps, duxIconsTheme, drawerCssFile, columns, iconSize, palette }:
+{ lib, pkgs, apps, userApps ? { }, duxIconsTheme, drawerCssFile, columns, iconSize, palette }:
 let
   nwgDrawer = pkgs.nwg-drawer.overrideAttrs (old: {
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.python3 ];
@@ -100,7 +100,7 @@ let
     };
   };
 
-  allowData = pkgs.runCommand "obunny-drawer-data" { } ''
+  mkAllowData = name: appList: pkgs.runCommand "obunny-drawer-data-${name}" { } ''
     mkdir -p "$out/share/applications" "$out/share/icons" "$out/share/gsettings-schemas" "$out/share/nwg-drawer/desktop-directories" "$out/share/icons/obunny/scalable/actions"
     cat > "$out/share/icons/obunny/index.theme" <<'EOF'
     [Icon Theme]
@@ -129,7 +129,7 @@ let
           fi
         fi
       ''
-    ) apps}
+    ) appList}
     ${lib.concatMapStringsSep "\n" (
       name:
       let
@@ -147,11 +147,15 @@ let
       ln -s ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas "$out/share/gsettings-schemas/gsettings-desktop-schemas"
     fi
   '';
+
+  allowData = mkAllowData "default" apps;
+  userAllowData = lib.mapAttrs (name: appList: mkAllowData name appList) userApps;
 in
 pkgs.writeShellApplication {
   name = "obunny-drawer";
   runtimeInputs = [
     nwgDrawer
+    pkgs.coreutils
     pkgs.gtk3
     pkgs.gsettings-desktop-schemas
     pkgs.adwaita-icon-theme
@@ -161,8 +165,12 @@ pkgs.writeShellApplication {
   text = ''
     export XDG_DATA_HOME="''${XDG_STATE_HOME:-$HOME/.local/state}/nwg-drawer-home"
     mkdir -p "$XDG_DATA_HOME"
-    export XDG_DATA_DIRS="${allowData}/share"
-    export OBUNNY_DRAWER_DATA_DIR="${allowData}/share/nwg-drawer"
+    case "$(id -un)" in
+${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: data: "      ${lib.escapeShellArg name}) dataDir=${lib.escapeShellArg "${data}"};;") userAllowData)}
+      *) dataDir=${lib.escapeShellArg "${allowData}"};;
+    esac
+    export XDG_DATA_DIRS="$dataDir/share"
+    export OBUNNY_DRAWER_DATA_DIR="$dataDir/share/nwg-drawer"
     exec nwg-drawer -c ${toString columns} -is ${toString iconSize} -i obunny -k -nofs -ml 16 -mr 16 -mt 16 -mb 16 "$@"
   '';
 }
